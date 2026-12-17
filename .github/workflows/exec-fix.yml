@@ -1,0 +1,16 @@
+name: exec-fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          chmod +x bin/ara1016
+          git config user.name allyxzs
+          git config user.email allyxzs@users.noreply.github.com
+          git add bin/ara1016
+          git commit -m "ARA 1016 · Guia de Clima Urbano — agente local trilíngue (EN/PT/ES)"
+          git push
