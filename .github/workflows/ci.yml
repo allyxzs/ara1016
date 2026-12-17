@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Demo (all languages)
+        run: |
+          ./bin/ara1016 demo
+          ./bin/ara1016 demo --lang pt > /dev/null
+          ./bin/ara1016 demo --lang es > /dev/null
+      - name: Guide on the example profile
+        run: ./bin/ara1016 guide exemplo/perfil.json
+      - name: Chart is deterministic
+        run: |
+          ./bin/ara1016 grafico /tmp/grafico-1016.svg
+          diff assets/grafico.svg /tmp/grafico-1016.svg
